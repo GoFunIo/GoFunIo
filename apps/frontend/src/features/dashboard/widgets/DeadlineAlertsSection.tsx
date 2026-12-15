@@ -1,23 +1,27 @@
 import { useMemo, useState } from 'react';
 import { VehicleData } from '@/features/dashboard/types';
 import { BoardButton } from '@/features/dashboard/ui/BoardButton';
-import { ReminderRow } from '@/features/dashboard/widgets/ReminderRow';
 import { useVehicles } from '@/features/dashboard/hooks/vehicles.hooks';
 import { useAllVehicleAlerts } from '@/features/dashboard/hooks/useVehicleAlerts';
 import { Select } from '@/features/dashboard/ui/Select';
 import { LoadingIcon } from '@/components/ui/LoadingIcon';
 import { useVehiclesModal } from '../hooks/useVehiclesModal';
-
-export type AlertFilterType = 'all' | 'inspection' | 'insurance';
+import { useCreateDeadlineKind, useDeadlinesKinds } from '../hooks/vehicleDeadlineKinds.hooks';
+import { Reminders } from './Reminders';
+import { Input } from '@/components/ui/Input';
 
 export function DeadlineAlertsSection() {
-  const [selectedCarId, setSelectedCarId] = useState<string | null>(null);
-  const [filterType, setFilterType] = useState<AlertFilterType>('all');
-  const [overdueOnly, setOverdueOnly] = useState(false);
-
+  const { data: deadlinesTypes } = useDeadlinesKinds();
   const { data: vehiclesResponse } = useVehicles();
   const { openModal: openVehicleModal, VehiclesModal } = useVehiclesModal();
+
+  const [newDeadlineKind, setNewDeadlineKind] = useState<string>('');
+  const [selectedCarId, setSelectedCarId] = useState<string | null>(null);
+  const [filterType, setFilterType] = useState<string>('all');
+  const [overdueOnly, setOverdueOnly] = useState(false);
   const vehicles: VehicleData[] = vehiclesResponse?.items ?? [];
+
+  const createDeadlineKindMutation = useCreateDeadlineKind();
 
   const carOptions = useMemo(
     () =>
@@ -45,9 +49,63 @@ export function DeadlineAlertsSection() {
     fetchNextPage,
   } = useAllVehicleAlerts(alertsParams);
 
+  const activeReminders = useMemo(() => {
+    if (filterType === 'all') return alerts;
+
+    return alerts.filter((item) => item.deadlineKind === filterType);
+  }, [alerts, filterType]);
+
+  const handleRenewCar = (vehicleId: string) => {
+    const vehicle = vehicles.find((vehicle) => vehicle.id === vehicleId);
+
+    if (vehicle) {
+      openVehicleModal('renew_car', vehicle);
+    }
+  };
+
+  const handleCreateDeadlineKind = () => {
+    const label = newDeadlineKind.trim();
+
+    if (!label) return;
+
+    createDeadlineKindMutation.mutate(
+      { label },
+      {
+        onSuccess: () => {
+          setNewDeadlineKind('');
+        },
+      },
+    );
+  };
+
   return (
     <>
-      <div className="flex justify-between gap-6 items-center flex-wrap mb-6">
+      <div className="flex flex-col gap-6 items-start mb-6">
+        <div className="flex flex-row items-center flex-wrap gap-3">
+          <h2 className="flex-1 text-[14px] font-bold text-content-primary mr-3">
+            Dodaj własny typ:
+          </h2>
+          <div className="max-w-[350px]">
+            <Input
+              placeholder="Twój typ"
+              onlyInput={true}
+              className="!min-h-[35px]"
+              value={newDeadlineKind}
+              onChange={(e) => setNewDeadlineKind(e.target.value)}
+            />
+          </div>
+          <div className="flex gap-3 flex-wrap">
+            <BoardButton
+              size="small"
+              variant="outline"
+              onClick={handleCreateDeadlineKind}
+              disabled={!newDeadlineKind.trim() || createDeadlineKindMutation.isPending}
+            >
+              Dodaj
+            </BoardButton>
+          </div>
+        </div>
+
         <div className="flex items-center flex-wrap gap-3">
           <h2 className="text-[14px] font-bold text-content-primary mr-3">Typ:</h2>
           <div className="flex gap-3 flex-wrap">
@@ -58,20 +116,17 @@ export function DeadlineAlertsSection() {
             >
               Wszystkie
             </BoardButton>
-            <BoardButton
-              size="small"
-              variant={filterType === 'inspection' ? 'default' : 'outline'}
-              onClick={() => setFilterType('inspection')}
-            >
-              Przeglądy techniczne
-            </BoardButton>
-            <BoardButton
-              size="small"
-              variant={filterType === 'insurance' ? 'default' : 'outline'}
-              onClick={() => setFilterType('insurance')}
-            >
-              Ubezpieczenia
-            </BoardButton>
+
+            {(deadlinesTypes ?? []).map((type) => (
+              <BoardButton
+                key={type.key}
+                size="small"
+                variant={filterType === type.key ? 'default' : 'outline'}
+                onClick={() => setFilterType(type.key)}
+              >
+                {type.label}
+              </BoardButton>
+            ))}
           </div>
 
           <BoardButton
@@ -101,12 +156,7 @@ export function DeadlineAlertsSection() {
           <LoadingIcon className="m-auto my-6" />
         ) : (
           <>
-            <ReminderRow
-              vehicles={vehicles}
-              alerts={alerts}
-              filterType={filterType}
-              onRenewCar={(vehicle) => openVehicleModal('renew_car', vehicle)}
-            />
+            <Reminders alerts={activeReminders} onRenewCar={handleRenewCar} />
 
             {hasNextPage && (
               <div className="flex justify-center mt-6">

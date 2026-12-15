@@ -6,10 +6,23 @@ type Props = InputHTMLAttributes<HTMLInputElement> & {
   error?: string;
   errorStyle?: string;
   isValidate?: boolean;
+  onlyInput?: boolean;
 };
 
 export const Input = forwardRef<HTMLInputElement, Props>(
-  ({ name, label, placeholder = 'Type me', className, error, errorStyle, ...props }, ref) => {
+  (
+    {
+      name,
+      label,
+      placeholder = 'Type me',
+      className,
+      error,
+      errorStyle,
+      onlyInput = false,
+      ...props
+    },
+    ref,
+  ) => {
     const hasError = Boolean(error);
     const isDisabled = props.disabled;
 
@@ -22,33 +35,34 @@ export const Input = forwardRef<HTMLInputElement, Props>(
     text-content-primary
     placeholder:text-icon
   `;
-
     return (
       <div className={classNames('relative w-full flex flex-col justify-between')}>
-        <div
-          className={classNames(
-            'min-h-[14px] mb-[8px] w-full flex justify-between items-end gap-x-2',
-          )}
-        >
-          <label
-            htmlFor={name}
+        {!onlyInput && (
+          <div
             className={classNames(
-              'shrink-0 text-[14px] font-medium leading-none',
-              hasError ? 'text-alert' : 'text-content-secondary ',
-              { 'opacity-60 select-none': isDisabled },
+              'min-h-[14px] mb-[8px] w-full flex justify-between items-end gap-x-2',
             )}
           >
-            {label}
-          </label>
-          <span
-            className={classNames(
-              'text-right text-alert text-[12px] leading-none font-medium',
-              errorStyle,
-            )}
-          >
-            {error}
-          </span>
-        </div>
+            <label
+              htmlFor={name}
+              className={classNames(
+                'shrink-0 text-[14px] font-medium leading-none',
+                hasError ? 'text-alert' : 'text-content-secondary ',
+                { 'opacity-60 select-none': isDisabled },
+              )}
+            >
+              {label}
+            </label>
+            <span
+              className={classNames(
+                'text-right text-alert text-[12px] leading-none font-medium',
+                errorStyle,
+              )}
+            >
+              {error}
+            </span>
+          </div>
+        )}
         <input
           ref={ref}
           id={name}
