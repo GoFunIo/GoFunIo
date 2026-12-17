@@ -49,7 +49,7 @@ export type VehicleDeadlineAlertsResponse = {
 
 // GET /alert-policy, PATCH /alert-policy    POLITYKA SETTING/NOTIFICATIONS  (tylko OWNER, ADMIN)
 export type AlertPolicy = {
-  enabledDeadlineKinds: DeadlineKind[];
+  enabledDeadlineKinds: string[];
   leadDays: number[]; // domyslnie  [30, 14, 7, 0]; 0 = dzień terminu
   timeZone: string;
 };

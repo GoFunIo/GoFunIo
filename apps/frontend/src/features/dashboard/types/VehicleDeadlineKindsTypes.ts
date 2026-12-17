@@ -17,3 +17,5 @@ export type CreateDeadlineKindData = {
 export type RenameDeadlineKindData = {
   label: string;
 };
+
+export type LocalDeadlineKindType = DeadlineKindType;
