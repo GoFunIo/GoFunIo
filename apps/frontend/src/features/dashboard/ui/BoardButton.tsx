@@ -12,6 +12,10 @@ type Props = {
   className?: string;
   disabled?: boolean;
   loading?: boolean;
+  actions?: {
+    onEdit?: () => void;
+    onDelete?: () => void;
+  };
 };
 
 export const BoardButton = ({
@@ -24,6 +28,7 @@ export const BoardButton = ({
   className,
   disabled,
   loading = false,
+  actions,
 }: Props) => {
   const isSquare = size === 'square';
 
@@ -92,6 +97,37 @@ export const BoardButton = ({
           {icon === 'refresh' && <RefreshCcw size={18} />}
           {icon === 'ArrowUpRight' && <ArrowUpRight size={18} />}
           {children}
+
+          {actions && (
+            <span className="flex items-center gap-1 ml-2">
+              {actions.onEdit && (
+                <span
+                  role="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    actions.onEdit?.();
+                  }}
+                  className="cursor-pointer"
+                >
+                  <SquarePen size={14} />
+                </span>
+              )}
+
+              {actions.onDelete && (
+                <span
+                  role="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    actions.onDelete?.();
+                  }}
+                  className="cursor-pointer"
+                >
+                  <Trash2 size={15} />
+                </span>
+              )}
+            </span>
+          )}
+
           {icon === 'arrow' && <ChevronRight size={16} className="shrink-0" />}
         </>
       )}

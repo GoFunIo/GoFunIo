@@ -6,13 +6,21 @@ import { useAllVehicleAlerts } from '@/features/dashboard/hooks/useVehicleAlerts
 import { Select } from '@/features/dashboard/ui/Select';
 import { LoadingIcon } from '@/components/ui/LoadingIcon';
 import { useVehiclesModal } from '../hooks/useVehiclesModal';
-import { useCreateDeadlineKind, useDeadlinesKinds } from '../hooks/vehicleDeadlineKinds.hooks';
+import {
+  useCreateDeadlineKind,
+  useDeadlinesKinds,
+  useDeleteDeadlineKind,
+  useRenameDeadlineKind,
+} from '../hooks/vehicleDeadlineKinds.hooks';
 import { Reminders } from './Reminders';
 import { Input } from '@/components/ui/Input';
+import { DeadlineTypeButton } from '../ui/DeadlineTypeButton';
 
 export function DeadlineAlertsSection() {
   const { data: deadlinesTypes } = useDeadlinesKinds();
   const { data: vehiclesResponse } = useVehicles();
+  const deleteMutation = useDeleteDeadlineKind();
+  const renameMutation = useRenameDeadlineKind();
   const { openModal: openVehicleModal, VehiclesModal } = useVehiclesModal();
 
   const [newDeadlineKind, setNewDeadlineKind] = useState<string>('');
@@ -78,10 +86,21 @@ export function DeadlineAlertsSection() {
     );
   };
 
+  const handleDelete = (key: string) => {
+    deleteMutation.mutate(key);
+  };
+
+  const handleRename = (key: string, label: string) => {
+    renameMutation.mutate({
+      id: key,
+      formData: { label },
+    });
+  };
+
   return (
     <>
       <div className="flex flex-col gap-6 items-start mb-6">
-        <div className="flex flex-row items-center flex-wrap gap-3">
+        <div className="flex sm:flex-row flex-col sm:items-center flex-wrap gap-3">
           <h2 className="flex-1 text-[14px] font-bold text-content-primary mr-3">
             Dodaj własny typ:
           </h2>
@@ -118,14 +137,14 @@ export function DeadlineAlertsSection() {
             </BoardButton>
 
             {(deadlinesTypes ?? []).map((type) => (
-              <BoardButton
+              <DeadlineTypeButton
                 key={type.key}
-                size="small"
-                variant={filterType === type.key ? 'default' : 'outline'}
-                onClick={() => setFilterType(type.key)}
-              >
-                {type.label}
-              </BoardButton>
+                type={type}
+                active={filterType === type.key}
+                onSelect={() => setFilterType(type.key)}
+                onDelete={handleDelete}
+                onRename={handleRename}
+              />
             ))}
           </div>
 
