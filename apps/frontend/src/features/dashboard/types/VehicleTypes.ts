@@ -1,3 +1,5 @@
+import { VehicleCustomDeadline } from './VehicleDeadlineKindsTypes';
+
 export type VehicleActions = 'add_car' | 'edit_car' | 'delete_car' | 'renew_car' | null;
 export type VehicleIdType = string | null;
 export type VehicleFuelType = 'DIESEL' | 'PETROL' | 'LPG' | 'HYBRID' | 'ELECTRIC';
@@ -19,6 +21,7 @@ export interface VehicleData {
   id: string;
   managers: VehicleManager[];
   drivers: VehicleDriver[];
+  customDeadlines: VehicleCustomDeadline[];
   brand: string;
   model: string;
   productionYear: number | null;

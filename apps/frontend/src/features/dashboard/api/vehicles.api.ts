@@ -33,6 +33,7 @@ export type VehicleListParams = {
 const buildVehiclePayload = (form: AddVehicleFormData) => ({
   brand: form.brand,
   model: form.model,
+  customDeadlines: form.customDeadlines,
   registrationNumber: form.registrationNumber,
   productionYear: form.productionYear ? Number(form.productionYear) : null,
   currentMileage: form.currentMileage ?? null,
