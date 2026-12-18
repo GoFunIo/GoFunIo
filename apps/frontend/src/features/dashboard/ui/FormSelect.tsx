@@ -4,8 +4,8 @@ import { Select } from './Select';
 
 type Value = string | number | null;
 
-type SelectOption = {
-  id: number;
+export type SelectOption = {
+  id: string | number;
   value: Value;
   label: string;
   disabled?: boolean;

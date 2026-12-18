@@ -4,6 +4,12 @@ export type SelectDeadlineKindType = {
   label: string;
 };
 
+export type VehicleCustomDeadline = {
+  kindId: string;
+  label?: string;
+  date: string;
+};
+
 export type DeadlineKindType = {
   key: string; // 'OC' | 'AC' | 'TECHNICAL_INSPECTION' | uuid
   label: string; // 1-60 znaków

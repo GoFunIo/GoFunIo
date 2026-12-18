@@ -37,6 +37,7 @@ export type VehicleDeadlineAlert = {
   vehicleId: string;
   vehicle: AlertVehicleInfo;
   deadlineKind: DeadlineKind;
+  deadlineLabel: string;
   deadlineDate: string;
   daysRemaining: number; // gotowe z backendu, Liczba dni do terminu; wartość ujemna oznacza opóźnienie
   overdue: boolean; // gotowe z backendu, Czy termin już minął

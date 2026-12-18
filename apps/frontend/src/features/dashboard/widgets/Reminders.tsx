@@ -7,7 +7,7 @@ import {
   ShieldCheck,
   TriangleAlert,
 } from 'lucide-react';
-import { deadlineKindLabels, getAlertBadgeLabel, getAlertVariant } from '@/utils/formatDeadline';
+import { getAlertBadgeLabel, getAlertVariant } from '@/utils/formatDeadline';
 import classNames from 'classnames';
 import { BoardButton } from '../ui/BoardButton';
 import { EmptyPlaceholder } from './EmptyPlaceholder';
@@ -17,7 +17,7 @@ type Props = {
   onRenewCar: (vehicleId: string) => void;
 };
 
-const activityIcons: Record<DeadlineKind, LucideIcon> = {
+const activityIcons: Partial<Record<DeadlineKind, LucideIcon>> = {
   TECHNICAL_INSPECTION: CalendarCog,
   AC: ShieldCheck,
   OC: ShieldAlert,
@@ -38,10 +38,10 @@ export const Reminders = ({ alerts, onRenewCar }: Props) => {
     <>
       <div className="flex flex-col gap-4">
         {alerts.map((item) => {
-          const Icon = activityIcons[item.deadlineKind];
+          const Icon = activityIcons[item.deadlineKind] ?? CalendarCheck;
           const variant = getAlertVariant(item.daysRemaining, item.overdue);
           const badgeText = getAlertBadgeLabel(item.daysRemaining, item.overdue);
-
+          console.log(item);
           return (
             <div
               key={item.alertKey}
@@ -78,8 +78,8 @@ export const Reminders = ({ alerts, onRenewCar }: Props) => {
                     </span>
                   </p>
                   <p className="text-[12px] text-content-secondary">
-                    {deadlineKindLabels[item.deadlineKind]} {' — '}
-                    {item.overdue ? 'termin minął' : 'termin mija'}{' '}
+                    {item.deadlineLabel}
+                    {item.overdue ? ' termin minął' : ' termin mija'}{' '}
                     <span className="font-medium">{item.deadlineDate}</span>
                   </p>
                 </div>
