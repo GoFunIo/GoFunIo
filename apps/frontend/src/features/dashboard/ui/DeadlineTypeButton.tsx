@@ -8,8 +8,8 @@ type Props = {
   type: DeadlineKindType;
   active: boolean;
   onSelect: () => void;
-  onDelete: (key: string) => void;
-  onRename: (key: string, label: string) => void;
+  onDelete?: (key: string) => void;
+  onRename?: (key: string, label: string) => void;
 };
 
 export const DeadlineTypeButton = ({ type, active, onSelect, onDelete, onRename }: Props) => {
@@ -25,11 +25,11 @@ export const DeadlineTypeButton = ({ type, active, onSelect, onDelete, onRename 
       return;
     }
 
-    onRename(type.key, trimmedLabel);
+    onRename?.(type.key, trimmedLabel);
     setIsEditing(false);
   };
 
-  if (isEditing) {
+  if (isEditing && onRename) {
     return (
       <div className="flex h-[35px] items-center gap-1 rounded-[3px] border border-primary px-2">
         <input
@@ -79,7 +79,7 @@ export const DeadlineTypeButton = ({ type, active, onSelect, onDelete, onRename 
         variant={active ? 'default' : 'outline'}
         onClick={onSelect}
         actions={
-          !type.builtIn
+          !type.builtIn && onDelete && onRename
             ? {
                 onEdit: () => setIsEditing(true),
                 onDelete: () => onDelete(type.key),

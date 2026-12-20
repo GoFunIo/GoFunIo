@@ -334,8 +334,8 @@ export function AlertPolicyCard() {
                 type={kind}
                 active={enabledKinds.includes(kind.key)}
                 onSelect={() => toggleDeadlineKind(kind)}
-                onDelete={deleteDeadlineKind}
-                onRename={renameDeadlineKind}
+                onDelete={canManageAlertPolicy ? deleteDeadlineKind : undefined}
+                onRename={canManageAlertPolicy ? renameDeadlineKind : undefined}
               />
             ))}
           </div>
