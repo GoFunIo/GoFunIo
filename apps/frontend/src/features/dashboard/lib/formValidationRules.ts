@@ -9,6 +9,15 @@ export const AddVehicleSchema = yup
   .object({
     brand: yup.string().trim().required('Marka samochodu jest wymagana'),
     model: yup.string().trim().required('Model samochodu jest wymagany'),
+    customDeadlines: yup
+      .array()
+      .of(
+        yup.object({
+          kindId: yup.string().required(),
+          date: yup.string().nullable().default(''),
+        }),
+      )
+      .default([]),
     productionYear: yup
       .string()
       .nullable()

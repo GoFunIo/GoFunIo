@@ -4,8 +4,8 @@ import { Select } from './Select';
 
 type Value = string | number | null;
 
-type SelectOption = {
-  id: number;
+export type SelectOption = {
+  id: string | number;
   value: Value;
   label: string;
   disabled?: boolean;
@@ -43,6 +43,7 @@ export function FormSelect<T extends FieldValues>({
           className={classNames(
             'text-[14px] font-medium mb-[4px]',
             error ? 'text-alert' : 'text-content-secondary',
+            disabled && 'opacity-60 select-none pointer-events-none',
           )}
         >
           {label}

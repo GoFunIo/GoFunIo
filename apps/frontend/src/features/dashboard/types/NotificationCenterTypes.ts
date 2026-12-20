@@ -37,6 +37,7 @@ export type VehicleDeadlineAlert = {
   vehicleId: string;
   vehicle: AlertVehicleInfo;
   deadlineKind: DeadlineKind;
+  deadlineLabel: string;
   deadlineDate: string;
   daysRemaining: number; // gotowe z backendu, Liczba dni do terminu; wartość ujemna oznacza opóźnienie
   overdue: boolean; // gotowe z backendu, Czy termin już minął
@@ -49,7 +50,7 @@ export type VehicleDeadlineAlertsResponse = {
 
 // GET /alert-policy, PATCH /alert-policy    POLITYKA SETTING/NOTIFICATIONS  (tylko OWNER, ADMIN)
 export type AlertPolicy = {
-  enabledDeadlineKinds: DeadlineKind[];
+  enabledDeadlineKinds: string[];
   leadDays: number[]; // domyslnie  [30, 14, 7, 0]; 0 = dzień terminu
   timeZone: string;
 };
@@ -81,6 +82,8 @@ export type NotificationItem = {
   vehicleId: string;
   deadlineKind: DeadlineKind; // Rodzaj terminu: OC, AC lub przegląd
   deadlineDate: string; // Data terminu
+  deadlineLabel: string;
+  registrationNumber: string;
   leadDay: number; // Próg, dla którego utworzono Notification
   vehicle: AlertVehicleInfo;
   action: NotificationAction;

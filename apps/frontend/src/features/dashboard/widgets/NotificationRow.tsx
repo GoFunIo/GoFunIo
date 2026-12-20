@@ -1,6 +1,7 @@
 import classNames from 'classnames';
 import {
   Archive,
+  CalendarCheck,
   CalendarCog,
   CheckCheck,
   LucideIcon,
@@ -9,12 +10,7 @@ import {
 } from 'lucide-react';
 import { BoardButton } from '@/features/dashboard/ui/BoardButton';
 import { DeadlineKind, NotificationItem } from '@/features/dashboard/types';
-import {
-  deadlineKindLabels,
-  formatPlDate,
-  getLeadDayLabel,
-  notificationCategoryLabels,
-} from '@/utils/formatDeadline';
+import { formatPlDate, getLeadDayLabel, notificationCategoryLabels } from '@/utils/formatDeadline';
 
 const notificationIcons: Record<DeadlineKind, LucideIcon> = {
   TECHNICAL_INSPECTION: CalendarCog,
@@ -53,7 +49,7 @@ export function NotificationRow({
   onMarkAsRead,
   onArchive,
 }: Props) {
-  const Icon = notificationIcons[item.deadlineKind];
+  const Icon = notificationIcons[item.deadlineKind] ?? CalendarCheck;
   const isUnread = !item.readAt;
   const isArchived = !!item.archivedAt;
 
@@ -98,7 +94,7 @@ export function NotificationRow({
             isUnread ? 'font-bold text-content-primary' : 'font-medium text-content-secondary',
           )}
         >
-          {deadlineKindLabels[item.deadlineKind]}
+          {item.deadlineLabel}
           <span className="text-content-secondary font-normal">
             {' · '}
             {item.vehicle ? (
