@@ -280,7 +280,11 @@ export const AddVehicleForm = ({
 
       <div className="mt-4 flex flex-col gap-3">
         <div className="flex flex-col gap-1">
-          <label className="text-[14px] font-medium text-content-secondary mb-[4px]">
+          <label
+            className={classNames('text-[14px] font-medium text-content-secondary mb-[4px]', {
+              'opacity-60 select-none pointer-events-none': isRenewalMode,
+            })}
+          >
             Dodaj własny typ powiadomienia
           </label>
 
@@ -308,7 +312,7 @@ export const AddVehicleForm = ({
                   control={control}
                   name={`customDeadlines.${index}.date`}
                   label={deadlineType?.label ?? 'Własny typ'}
-                  disabled={loading || isRenewalMode}
+                  disabled={loading}
                 />
               </div>
 
@@ -318,7 +322,7 @@ export const AddVehicleForm = ({
                 size="medium"
                 className="!w-auto !px-4 !h-[45px] shrink-0"
                 onClick={() => remove(index)}
-                disabled={loading || isRenewalMode}
+                disabled={loading}
               >
                 Usuń
               </BoardButton>
