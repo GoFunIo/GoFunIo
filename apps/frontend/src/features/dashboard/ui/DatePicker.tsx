@@ -134,7 +134,7 @@ export const DatePicker = ({
           value={value ? value.toLocaleDateString('pl-PL') : ''}
           placeholder={placeholder}
           className={classNames(
-            'caret-transparent text-[14px] focus:outline-none placeholder:text-icon cursor-pointer px-[8px] w-full h-full',
+            'caret-transparent text-[14px] focus:outline-none placeholder:text-icon cursor-pointer px-[16px] w-full h-full',
             {
               'text-content-primary font-medium': !!value,
               'text-content-secondary': !value,

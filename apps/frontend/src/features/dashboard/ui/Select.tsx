@@ -120,7 +120,7 @@ export const Select = ({
         type="button"
         disabled={disabled}
         className={classNames(
-          'flex h-[45px] w-full cursor-pointer items-center justify-between rounded-[7px] border bg-bg-card px-[8px] outline-none',
+          'flex h-[45px] w-full cursor-pointer items-center justify-between rounded-[7px] border bg-bg-card px-[16px] outline-none',
           error ? 'border-alert' : 'border-icon',
           {
             'cursor-not-allowed pointer-events-none': disabled,
