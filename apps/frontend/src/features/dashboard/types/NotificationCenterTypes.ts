@@ -82,6 +82,8 @@ export type NotificationItem = {
   vehicleId: string;
   deadlineKind: DeadlineKind; // Rodzaj terminu: OC, AC lub przegląd
   deadlineDate: string; // Data terminu
+  deadlineLabel: string;
+  registrationNumber: string;
   leadDay: number; // Próg, dla którego utworzono Notification
   vehicle: AlertVehicleInfo;
   action: NotificationAction;
